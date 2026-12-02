@@ -14,7 +14,7 @@ export default function Stat(args) {
     const stickerHtml = item.sticker ? getSticker(item.sticker, 'stat-sticker sticker--md') : '';
     return `<li class="stat-item${ alignment === 'center' ? ' stat-item--center' : '' }">
     ${stickerHtml}
-    <span class="stat-value${size !== 'md' ? ` stat-value--${size}` : ''}${value_modifier ? ` ${value_modifier}` : ''}">${item.value}</span>
+    <span class="stat-value${size !== '' ? ` stat-value--${size}` : ''}${value_modifier ? ` ${value_modifier}` : ''}">${item.value}</span>
     <span class="stat-label">${item.label}</span>
   </li>`;
   }).join('\n  ')}

@@ -29,6 +29,29 @@
 #sidebar-bottom-wrapper { --sb-sidebar-bottom-card-box-shadow:none; }
 
 /* Preview overrides */
+.gallery-wrapper {
+  .show-number {
+    position:relative;
+    counter-increment:list-counter;
+  }
+  .show-number::after {
+    content:counter(list-counter);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    position:absolute;
+    inset:0;
+    background:rgba(12,35,64,0.75);
+    color:#fff;
+    font-size:1.5rem;
+    border-radius:4px;
+  }
+  &.gallery--tiled .show-number::after {
+    inset:0.5rem;
+  }
+}
+
 .position-sticky { top:4rem; }
 .sbdocs.sbdocs-preview, .sb-show-main .sbdocs-wrapper { background-color:transparent; }
 .sbdocs.sbdocs-preview { border-color:light-dark(rgba(0,0,0,0.1),rgba(255,255,255,0.2)); }
