@@ -1,37 +1,5 @@
 import Gallery from './Gallery.js';
 
-// Add styles to document head
-const addHeaderStyles = () => {
-  if (!document.getElementById('header-styles')) {
-    const style = document.createElement('style');
-    style.id = 'header-styles';
-    style.textContent = `
-      .show-number {
-        position:relative;
-        counter-increment:list-counter;
-      }
-      .show-number::after {
-        content:counter(list-counter);
-        display:flex;
-        align-items:center;
-        justify-content:center;
-        text-align:center;
-        position:absolute;
-        inset:0;
-        background:rgba(12,35,64,0.75);
-        color:#fff;
-        font-size:2rem;
-        font-weight:bold;
-        border-radius:4px;
-      }
-      .gallery--tiled .show-number::after {
-        inset:0.5rem;
-      }
-    `;
-    document.head.appendChild(style);
-  }
-};
-
 export default {
   title: 'Components/Gallery',
   tags: ['stable'],
@@ -49,14 +17,6 @@ export default {
     },
     layout: 'padded'
   },
-  decorators: [
-    (Story) => {
-      // Add styles to document head
-      addHeaderStyles();
-      // This will only affect the preview
-      return Story();
-    }
-  ],
   argTypes: {
     id: {
       name: 'Gallery ID',

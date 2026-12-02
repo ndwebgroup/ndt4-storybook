@@ -63,7 +63,7 @@ export default {
     variant: {
       name: 'Gallery Variant',
       control: { type: 'select' },
-      options: ['tiled', 'carousel'],
+      options: ['', 'tiled', 'carousel'],
     },
     bannerWidth: {
       name: 'Banner Width',
@@ -82,6 +82,11 @@ export default {
       options: ['default', 'full-width'],
       description: 'The background width of the banner'
     },
+    images: {
+      name: 'Gallery Images',
+      description: 'Number of images to display in the gallery',
+      control: { type: 'number', min:1, max:22, step: 1 },
+    }
   },
   args: {
     // Default args for all stories
@@ -94,6 +99,7 @@ export default {
     backgroundColor:'none',
     backgroundWidth:'default',
     variant:'tiled',
+    images:12
   },
 };
 
@@ -104,9 +110,16 @@ export const Default = (args) => {
 };
 Default.storyName = 'Default';
 
+// Gallery Tiled
+export const GalleryTiled = (args) => {
+  const mergedArgs = { ...args, variant: 'tiled', images:7 };
+  return BannerGallery(mergedArgs);
+};
+GalleryTiled.storyName = 'Tiled';
+
 // Gallery Carousel
 export const GalleryCarousel = (args) => {
-  const mergedArgs = { ...args, variant: 'carousel' };
+  const mergedArgs = { ...args, variant: 'carousel', images:5 };
   return BannerGallery(mergedArgs);
 };
 GalleryCarousel.storyName = 'Carousel';

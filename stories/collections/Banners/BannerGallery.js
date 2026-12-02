@@ -6,6 +6,7 @@
  * @param {string} props.label - The label of the banner
  * @param {string} [props.headingTag='h2'] - The heading tag to use for the title
  * @param {string} props.title - The title of the banner
+ * @param {number} props.images - The number of images to display in the gallery
  * @param {('default'|'sm'|'md'|'lg'|'xl')} props.titleSize - The title size of the banner
  * @param {string} props.summary - The summary of the banner
  * @param {string} props.backgroundColor - The background color of the banner
@@ -51,7 +52,7 @@ import Gallery from '/stories/components/Gallery';
 import SectionTitle from '../../components/SectionTitle.js';
 export default function Banner(props) {
   const container = document.createElement('section');
-  const { bannerWidth, headingTag, label, title, titleSize, summary, backgroundColor, backgroundWidth, variant } = props;
+  const { bannerWidth, headingTag, label, title, titleSize, summary, backgroundColor, backgroundWidth, variant, images } = props;
 
   container.className = `section align-center${ bannerWidth !== 'default' ? ` col--${bannerWidth}` : '' }${ backgroundColor !== 'none' ? ` bg--${backgroundColor}` : '' }${ backgroundWidth == 'full-width' ? ' bg--full-bleed' : '' }`;
 
@@ -63,7 +64,7 @@ export default function Banner(props) {
       ${summary ? `<p class="mbe-2">${summary}</p>` : ''}
     </div>
   </div>
-  ${Gallery({ id:4, classes:`${variant === 'carousel' ? 'list--carousel' : 'gallery--tiled mbs-2'}`, images:7 })}
+  ${Gallery({ id:4, classes:`${variant === 'carousel' ? 'list--carousel' : 'mbs-2'}${variant === 'tiled' ? ' gallery--tiled mbs-2' : ''}`, images })}
 `
 
   // Get the banner body element to append buttons properly
