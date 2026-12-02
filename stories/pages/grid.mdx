@@ -253,21 +253,21 @@ To change the order of a grid element at a certain breakpoint, you can use the `
   </table>
 </div>
 
-<div className="code-example code-example--grid">
+<div className="code-example code-example--grid code-example--grid-order">
   <div className="preview">
     <div className="grid grid-md-3">
-    <div className="order-md-2 order-lg-3">Small 1 / Medium 2 / Large 3</div>
-      <div className="order-md-3 order-lg-1">Small 2 / Medium 3 / Large 1</div>
-      <div className="order-md-1 order-lg-2">Small 3 / Medium 1 / Large 2</div>
+    <div className="order-md-2 order-lg-3"><span class="text--sm">Small 1</span><span> / </span><span class="text--md">Medium 2</span><span> / </span><span class="text--lg">Large 3</span></div>
+      <div className="order-md-3 order-lg-1"><span class="text--sm">Small 2</span><span> / </span><span class="text--md">Medium 3</span><span> / </span><span class="text--lg">Large 1</span></div>
+      <div className="order-md-1 order-lg-2"><span class="text--sm">Small 3</span><span> / </span><span class="text--md">Medium 1</span><span> / </span><span class="text--lg">Large 2</span></div>
     </div>
   </div>
 </div>
 
 ```html
 <div class="grid grid-md-3">
-  <div class="order-md-2 order-lg-3">Medium 2 / Large 3</div>
-  <div class="order-md-3 order-lg-1">Medium 3 / Large 1</div>
-  <div class="order-md-1 order-lg-2">Medium 1 / Large 2</div>
+  <div class="order-md-2 order-lg-3">Small 1 / Medium 2 / Large 3</div>
+  <div class="order-md-3 order-lg-1">Small 2 / Medium 3 / Large 1</div>
+  <div class="order-md-1 order-lg-2">Small 3 / Medium 1 / Large 2</div>
 </div>
 ```
 

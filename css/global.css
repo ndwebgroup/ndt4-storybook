@@ -50,6 +50,19 @@
   p { margin-bottom:0; }
 }
 .code-example--grid .grid > * { background-color:light-dark(var(--gray-extra-light),var(--brand-blue-light)); padding:1rem 2rem; }
+.code-example--grid-order {
+  span { opacity:0.5; }
+  .text--sm { opacity:1; }
+  .text--md, .text--lg { opacity:0.5; }
+  @media (width >= 60em) {
+    .text--md { opacity:1; }
+    .text--sm, .text--lg { opacity:0.5; }
+  }
+  @media (width >= 80em) {
+    .text--lg { opacity:1; }
+    .text--sm, .text--md { opacity:0.5; }
+  }
+}
 
 .docblock-source {
   pre:has(+ .why-it-works) & { margin-block-end:0.5rem; }
