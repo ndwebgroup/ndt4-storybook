@@ -63,7 +63,7 @@ export default {
     variant: {
       name: 'Gallery Variant',
       control: { type: 'select' },
-      options: ['', 'tiled', 'carousel'],
+      options: ['default', 'tiled', 'carousel'],
     },
     bannerWidth: {
       name: 'Banner Width',
@@ -98,7 +98,7 @@ export default {
     bannerWidth:'default',
     backgroundColor:'none',
     backgroundWidth:'default',
-    variant:'tiled',
+    variant:'default',
     images:12
   },
 };
