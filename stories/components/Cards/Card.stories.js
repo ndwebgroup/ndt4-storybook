@@ -87,6 +87,14 @@ Stacked.args = {
   layout:'stacked'
 };
 
+export const VerticalImage = (args) => {
+  return Card(args);
+}
+VerticalImage.args = {
+  imageUrl: '/images/placeholder-people-1-800x1400.jpg',
+  layout:'stacked',
+};
+
 export const BackgroundColor = (args) => {
   return Card(args);
 };

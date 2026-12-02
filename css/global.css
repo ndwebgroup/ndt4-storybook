@@ -29,6 +29,8 @@
 #sidebar-bottom-wrapper { --sb-sidebar-bottom-card-box-shadow:none; }
 
 /* Preview overrides */
+.card--stacked { max-width:30rem; }
+
 .gallery-wrapper {
   .show-number {
     position:relative;
