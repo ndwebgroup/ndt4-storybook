@@ -150,8 +150,10 @@ document.addEventListener('click', function(e){
   }
 
   function syncToggles(root) {
+    const isDark = body.getAttribute('data-theme') === darkTheme;
+    if (root.matches?.(toggleSelector)) root.checked = isDark;
     root.querySelectorAll(toggleSelector).forEach(toggle => {
-      toggle.checked = (body.getAttribute('data-theme') === darkTheme);
+      toggle.checked = isDark;
     });
   }
 
@@ -177,9 +179,7 @@ document.addEventListener('click', function(e){
   new MutationObserver(function(mutations) {
     mutations.forEach(function(m) {
       m.addedNodes.forEach(function(node) {
-        if (node.nodeType !== Node.ELEMENT_NODE) return;
-        if (node.matches(toggleSelector)) node.checked = (body.getAttribute('data-theme') === darkTheme);
-        syncToggles(node);
+        if (node.nodeType === Node.ELEMENT_NODE) syncToggles(node);
       });
     });
   }).observe(body, { childList: true, subtree: true });
