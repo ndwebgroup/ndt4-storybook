@@ -40,27 +40,29 @@ document.addEventListener('close', function(e){
 }, true);
 
 /*!
- * Convert icons
+ * Convert icon spans
  * Replaces a `span` with the `.icon` class
- * <span className="icon" data-icon="calendar"></span>
+ * <span class="icon" data-icon="calendar"></span>
  */
 (function(){
-  var icons = document.querySelectorAll('span.icon');
-  for(i=0; i< icons.length; i++){
-    var el = icons[i],
-        className = el.getAttribute('class'),
-        dataIcon = el.getAttribute('data-icon'),
-        svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'),
-        use = document.createElementNS('http://www.w3.org/2000/svg', 'use')
-    ;
-    use.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', '#icon-' + dataIcon);
-    svg.setAttribute('class', className);
-    svg.setAttribute('data-icon', dataIcon);
-    svg.setAttribute('aria-hidden', true);
-    svg.setAttribute('focusable', false);
-    svg.appendChild(use);
-    el.parentNode.replaceChild(svg, el);
-  }
+  try {
+    let icons = document.querySelectorAll('span.icon');
+    for(let i=0; i< icons.length; i++){
+      var el = icons[i],
+          className = el.getAttribute('class'),
+          dataIcon = el.getAttribute('data-icon'),
+          svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'),
+          use = document.createElementNS('http://www.w3.org/2000/svg', 'use')
+      ;
+      use.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', '#icon-' + dataIcon);
+      svg.setAttribute('class', className);
+      svg.setAttribute('data-icon', dataIcon);
+      svg.setAttribute('aria-hidden', true);
+      svg.setAttribute('focusable', false);
+      svg.appendChild(use);
+      el.parentNode.replaceChild(svg, el);
+    }
+  } catch (err) { console.error('[ndt] Convert icon spans:', err); }
 })();
 
 /*!
@@ -89,16 +91,18 @@ document.addEventListener('close', function(e){
       embed.style.aspectRatio = `${width} / ${height}`;
     }
   }
-  var sources = [
-        'iframe[src*="youtube.com"]',
-        'iframe[src*="youtube-nocookie.com"]',
-        'iframe[src*="vimeo.com"]'
-      ],
-      embeds = document.querySelectorAll(sources.join(','))
-  ;
-  if(embeds.length) {
-    fitEmbed(embeds);
-  }
+  try {
+    var sources = [
+          'iframe[src*="youtube.com"]',
+          'iframe[src*="youtube-nocookie.com"]',
+          'iframe[src*="vimeo.com"]'
+        ],
+        embeds = document.querySelectorAll(sources.join(','))
+    ;
+    if(embeds.length) {
+      fitEmbed(embeds);
+    }
+  } catch (err) { console.error('[ndt] Responsive embeds:', err); }
 })();
 
 /*!
@@ -114,27 +118,71 @@ document.addEventListener('click', function(e){
 
 /*!
  * Light/Dark Toggle
- * v2025-07-02
+ * v2025-09-01
+ * Delegated so toggles in headers and footers added after load (Storybook) work too
  */
 (function(){
-	const themeKey = 'ndt-user-theme-preference';
-	const lightTheme = 'light';
-	const darkTheme = 'dark';
-	let toggles = document.querySelectorAll('.light-dark-toggle');
-	let body = document.body;
-	
-  function setCookie(name, value, days) {
-  	const expires = new Date(Date.now() + days * 864e5).toUTCString();
-  	const domain = location.hostname.split('.').slice(-2).join('.');
-  	document.cookie = `${name}=${value}; expires=${expires}; path=/; domain=.${domain}`;
+  const themeKey = 'ndt-user-theme-preference';
+  const lightTheme = 'light';
+  const darkTheme = 'dark';
+  const endpointHost = window.NDTConductorHost || '';
+  const toggleSelector = '.light-dark-toggle';
+  let body = document.body;
+
+  function setCookie(value) {
+    fetch(`${endpointHost}/utilities/theme_preference/?theme=${value}`, {
+      mode: 'no-cors',
+      credentials: 'include'
+    })
+      .then(response => {
+        if (response.type !== 'opaque' && !response.ok) {
+          console.warn('[ndt] Theme preference endpoint unavailable (HTTP ' + response.status + '). If this is not a Conductor site, set `window.NDTConductorHost = "https://conductor.nd.edu"` before loading ndt.js.');
+        }
+      })
+      .catch(() => {});
   }
 
-	function getCookie(name) {
-		return document.cookie
-			.split('; ')
-			.find(row => row.startsWith(name + '='))
-			?.split('=')[1];
-	}
+  function getCookie(name) {
+    return document.cookie
+      .split('; ')
+      .find(row => row.startsWith(name + '='))
+      ?.split('=')[1];
+  }
+
+  function syncToggles(root) {
+    root.querySelectorAll(toggleSelector).forEach(toggle => {
+      toggle.checked = (body.getAttribute('data-theme') === darkTheme);
+    });
+  }
+
+  function applyTheme(theme) {
+    body.setAttribute('data-theme', theme);
+    syncToggles(document);
+  }
+
+  let currentTheme = getCookie(themeKey);
+  if (!currentTheme) {
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    currentTheme = prefersDark ? darkTheme : lightTheme;
+  }
+  applyTheme(currentTheme);
+
+  document.addEventListener('change', function(e) {
+    if (!e.target.matches(toggleSelector)) return;
+    const newTheme = e.target.checked ? darkTheme : lightTheme;
+    applyTheme(newTheme);
+    setCookie(newTheme);
+  });
+
+  new MutationObserver(function(mutations) {
+    mutations.forEach(function(m) {
+      m.addedNodes.forEach(function(node) {
+        if (node.nodeType !== Node.ELEMENT_NODE) return;
+        if (node.matches(toggleSelector)) node.checked = (body.getAttribute('data-theme') === darkTheme);
+        syncToggles(node);
+      });
+    });
+  }).observe(body, { childList: true, subtree: true });
 })();
 
 /*!
@@ -220,37 +268,39 @@ document.addEventListener('click', function(e){
  * v2025-08-26
  */
 (function(){
-	const SCROLL_DELAY = 10;
-	const nav_primary = document.querySelector('.header-nav');
-	const nav_fixed = document.getElementById('nav-fixed');
-	if(!nav_fixed || !nav_primary) return;
+  try {
+    const SCROLL_DELAY = 10;
+    const nav_primary = document.querySelector('.header-nav');
+    const nav_fixed = document.getElementById('nav-fixed');
+    if(!nav_fixed || !nav_primary) return;
 
-	const observer = new IntersectionObserver((entries) => {
-		entries.forEach(entry => {
-			if(entry.isIntersecting){
-				// Primary nav is visible, hide fixed nav
-				if(!nav_fixed.hidden){
-					nav_fixed.classList.remove('active');
-					setTimeout(() => {
-						nav_fixed.hidden = true;
-					}, SCROLL_DELAY);
-				}
-			} else {
-				// Primary nav is out of view, show fixed nav
-				if(nav_fixed.hidden){
-					nav_fixed.hidden = false;
-					setTimeout(() => {
-						nav_fixed.classList.add('active');
-					}, SCROLL_DELAY);
-				}
-			}
-		});
-	}, {
-		threshold: 0,
-		rootMargin: '0px'
-	});
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          // Primary nav is visible, hide fixed nav
+          if(!nav_fixed.hidden){
+            nav_fixed.classList.remove('active');
+            setTimeout(() => {
+              nav_fixed.hidden = true;
+            }, SCROLL_DELAY);
+          }
+        } else {
+          // Primary nav is out of view, show fixed nav
+          if(nav_fixed.hidden){
+            nav_fixed.hidden = false;
+            setTimeout(() => {
+              nav_fixed.classList.add('active');
+            }, SCROLL_DELAY);
+          }
+        }
+      });
+    }, {
+      threshold: 0,
+      rootMargin: '0px'
+    });
 
-	observer.observe(nav_primary);
+    observer.observe(nav_primary);
+  } catch (err) { console.error('[ndt] Primary/Fixed Nav:', err); }
 })();
 
 /*!
@@ -258,33 +308,35 @@ document.addEventListener('click', function(e){
  * v2025-08-27
  */
 (function(){
-	const navFooter = document.querySelector('.nav-footer');
-	const siteFooter = document.querySelector('.site-footer');
+  try {
+    const navFooter = document.querySelector('.nav-footer');
+    const siteFooter = document.querySelector('.site-footer');
 
-	if(!navFooter || !siteFooter) return;
-	if(!navFooter.classList.contains('nav--fixed')) return;
+    if(!navFooter || !siteFooter) return;
+    if(!navFooter.classList.contains('nav--fixed')) return;
 
-  navFooter.classList.add('fixed');
-  var windowBottom = window.pageYOffset + window.innerHeight,
-      footerTop = siteFooter.offsetTop + navFooter.offsetHeight,
-      SCROLL_DELAY = 10,
-	    scrollTimeout = null
-  ;
-  
-	window.addEventListener('scroll', () => {
-		if(scrollTimeout) clearTimeout(scrollTimeout);
-		
-		scrollTimeout = setTimeout(() => {
-			const scrollCurr = window.pageYOffset;
-      windowBottom = scrollCurr + window.innerHeight;
-      footerTop = siteFooter.offsetTop + navFooter.offsetHeight;
-      if(windowBottom < footerTop){
-        navFooter.classList.add('fixed');
-      } else {
-        navFooter.classList.remove('fixed');
-      }
-		}, SCROLL_DELAY);
-	}, { passive: true });
+    navFooter.classList.add('fixed');
+    var windowBottom = window.pageYOffset + window.innerHeight,
+        footerTop = siteFooter.offsetTop + navFooter.offsetHeight,
+        SCROLL_DELAY = 10,
+        scrollTimeout = null
+    ;
+
+    window.addEventListener('scroll', () => {
+      if(scrollTimeout) clearTimeout(scrollTimeout);
+
+      scrollTimeout = setTimeout(() => {
+        const scrollCurr = window.pageYOffset;
+        windowBottom = scrollCurr + window.innerHeight;
+        footerTop = siteFooter.offsetTop + navFooter.offsetHeight;
+        if(windowBottom < footerTop){
+          navFooter.classList.add('fixed');
+        } else {
+          navFooter.classList.remove('fixed');
+        }
+      }, SCROLL_DELAY);
+    }, { passive: true });
+  } catch (err) { console.error('[ndt] Sticky Footer Nav:', err); }
 })();
 
 /*!
@@ -378,11 +430,11 @@ document.addEventListener('click', function(e){
         }
       },
       nativeShare = function(e){
-        if(navigator.canShare(shareData)) {
-          navigator.share(shareData)
-            .then(() => console.log('Shared successfully'))
-            .catch((e) => console.log('Error: ' + e))
-        } else { console.log('Sharing not available') }
+        if(!navigator.share) { console.log('Sharing not available'); return; }
+        if(navigator.canShare && !navigator.canShare(shareData)) { console.log('Sharing not available'); return; }
+        navigator.share(shareData)
+          .then(() => console.log('Shared successfully'))
+          .catch((e) => console.log('Error: ' + e));
       }
   ;
   
