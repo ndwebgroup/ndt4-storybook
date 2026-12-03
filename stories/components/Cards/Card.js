@@ -48,7 +48,7 @@ export default function Card(props) {
 const cardElement = container.querySelector('.card');
 
 if (showImage) {
-  cardElement.insertAdjacentHTML('afterbegin', `${imageUrl ? `<figure class="card-image"><img src="${imageUrl}" width="600" height="400" alt=""></figure>` : '<figure class="card-image"><img src="/images/placeholder-campus-1-600x400.jpg" width="600" height="400" alt=""></figure>'}`);
+  cardElement.insertAdjacentHTML('afterbegin', `\n    ${imageUrl ? `<figure class="card-image"><img src="${imageUrl}" width="600" height="400" alt=""></figure>` : '<figure class="card-image"><img src="/images/placeholder-campus-1-600x400.jpg" width="600" height="400" alt=""></figure>'}`);
 }
 
   return container;

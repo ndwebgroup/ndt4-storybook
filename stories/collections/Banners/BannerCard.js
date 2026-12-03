@@ -47,17 +47,25 @@ export default function Banner(props) {
   if (cardCount && cardCount > 0) {
     const cardsContainer = document.createElement('div');
     cardsContainer.className = `flex-auto${cardCount === 1 ? ' col--sm' : ''}`;
-    for (let i = 0; i < cardCount; i++) {
-      const card = Card({
-        title: `Card Title ${i + 1}`,
-        summary: 'This is a summary of the card content. It provides a brief overview of the information contained within the card.',
-        imageUrl: '/images/placeholder-campus-1-600x400.jpg',
-        imageAlt: `Placeholder Image for Card ${i + 1}`,
-        backgroundColor: 'none',
-      });
-      cardsContainer.appendChild(card);
-    }
+
+    // Shift every line of a card's markup over so it nests cleanly in the docs code view
+    const indent = (html, spaces) => html
+      .split('\n')
+      .map((line) => (line.trim() ? ' '.repeat(spaces) + line : line))
+      .join('\n');
+
+    const cardsHtml = Array.from({ length: cardCount }, (_, i) => Card({
+      title: `Card Title ${i + 1}`,
+      summary: 'This is a summary of the card content. It provides a brief overview of the information contained within the card.',
+      imageUrl: '/images/placeholder-campus-1-600x400.jpg',
+      imageAlt: `Placeholder Image for Card ${i + 1}`,
+      backgroundColor: 'none',
+    }).outerHTML);
+
+    cardsContainer.innerHTML = `\n${cardsHtml.map((html) => indent(html, 4)).join('\n')}\n  `;
+    container.appendChild(document.createTextNode('  '));
     container.appendChild(cardsContainer);
+    container.appendChild(document.createTextNode('\n'));
   }
 
   return container.outerHTML;
