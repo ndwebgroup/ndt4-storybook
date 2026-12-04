@@ -39,7 +39,11 @@ export default function PeopleCard(props) {
 
   const container = document.createElement(wrapperTag);
   container.className = 'card-container';
-  let classes = ['card', 'card--person', `${layout === 'default' ? '' : `card--${layout}`}`];
+  let classes = ['card', 'card--person'];
+
+  if (layout !== 'default') {
+    classes.push(`card--${layout}`);
+  }
 
   if (useDialog) {
     classes.push('dialog-item');
@@ -82,7 +86,7 @@ export default function PeopleCard(props) {
               ${fax ? `F: ${fax.replace('+1 ', '')}<br>` : ''}
               ${street ? `${street}<br>` : ''}
             </p>
-            <div class="dialog-bio">${content}</div>
+            <p class="dialog-bio">${content}</p>
           </div>
         </div>
       </dialog>`

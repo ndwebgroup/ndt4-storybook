@@ -1,3 +1,4 @@
+import formatSource from '../../.storybook/formatSource.js';
 import Tab from './Tab.js';
 
 const tabsDecorator = (story) => {
@@ -56,7 +57,7 @@ export default {
         // This will be the code shown in the docs
         transform: (code) => {
           // Remove the tabs-wrapper div from the code view
-          return code.replace(/<section class="tabs-wrapper">(.*?)<\/section>/gs, '$1');
+          return formatSource(code.replace(/<section class="tabs-wrapper">(.*?)<\/section>/gs, '$1'));
         }
       }
     }

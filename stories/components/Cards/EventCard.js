@@ -77,22 +77,24 @@ export default function Event(props) {
     <div aria-hidden="true" class="meta-item event-date${repeatDate ? ' event-date-repeat' : ''}">
       <span class="event-month">${month}</span>
       <span class="event-day">${day}</span>
-    </div>
-    ${featuredImage ? `
+    </div>`;
+  
+  if (featuredImage) {
+    eventHTML += `
     <figure class="card-image">
-      <img src="/images/placeholder-campus-1-600x400.jpg" width="600" height="400" alt="${title}" property="image">
-    </figure>
-    ` : ''}
+      <img src="/images/placeholder-campus-1-600x400.jpg" width="600" height="400" alt="">
+    </figure>`;
+  }
+
+  eventHTML += `
     <div class="card-body">
-      <${headingTag} class="article-title card-title" property="name"><a href="${link}" class="card-link">${title}</a></${headingTag}>
-  `;
+      <${headingTag} class="article-title card-title" property="name"><a href="${link}" class="card-link">${title}</a></${headingTag}>`;
 
   if (showExcerpt) {
     eventHTML += `
-        <div class="article-excerpt event-excerpt" property="description">
-          ${excerpt}
-        </div>
-    `;
+      <div class="article-excerpt event-excerpt" property="description">
+        ${excerpt}
+      </div>`;
   } else {
     eventHTML += `    <meta property="description" content="${excerpt}">`;
   }
@@ -112,10 +114,9 @@ export default function Event(props) {
 
   if (showCalendars && calendars.length > 0) {
     eventHTML += `
-        <footer class="article-footer event-footer">
-          <p class="meta-item posted-in"><b>Posted In:</b> ${calendars.join(', ')}</p>
-        </footer>
-    `;
+    <footer class="article-footer event-footer">
+      <p class="meta-item posted-in"><b>Posted In:</b> ${calendars.join(', ')}</p>
+    </footer>`;
   }
 
   eventHTML += `

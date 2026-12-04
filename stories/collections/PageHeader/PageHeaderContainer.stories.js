@@ -1,3 +1,4 @@
+import formatSource from '../../../.storybook/formatSource.js';
 import SiteHeader from '../SiteHeader.js';
 import PageHeaderContainer from './PageHeaderContainer.js';
 import { defaultNavigationItems } from '../../components/NavigationPrimary.js';
@@ -27,7 +28,7 @@ export default {
         // This will be the code shown in the docs
         transform: (code) => {
           // Remove the wrapper div from the code view
-          return code.replace(/<section class="wrapper" id="wrapper"><header(.*?)class="site-content">(.*?)<\/main><\/section>/gs, '$2');
+          return formatSource(code.replace(/^\s*<section class="wrapper" id="wrapper"><header([\s\S]*)class="site-content">([\s\S]*)<\/main><\/section>\s*$/, '$2'));
         }
       }
     }

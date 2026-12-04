@@ -1,3 +1,4 @@
+import formatSource from '../../.storybook/formatSource.js';
 import SiteFooter from './SiteFooter.js';
 
 // Add styles to document head
@@ -28,7 +29,7 @@ export default {
         // This will be the code shown in the docs
         transform: (code) => {
           // Remove the wrapper div from the code view
-          return code.replace(/<section class="wrapper">(.*?)<\/section>/gs, '$1');
+          return formatSource(code.replace(/<section class="wrapper">(.*?)<\/section>/gs, '$1'));
         }
       }
     }

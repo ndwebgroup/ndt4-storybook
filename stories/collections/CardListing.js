@@ -53,6 +53,41 @@ const eventDates = [
   ['2027-01-20T19:00', '2027-01-20T21:00'],
 ];
 
+// Elements that read naturally on one line inside their parent (e.g. <h3><a>…</a></h3>)
+const inlineTags = new Set(['A', 'ABBR', 'B', 'BR', 'EM', 'I', 'SMALL', 'SPAN', 'STRONG', 'TIME']);
+const INDENT = '  ';
+
+/**
+ * Re-indent an element's markup so the docs code view shows one block element per line.
+ * Each card component builds its HTML with its own spacing; this normalizes all of them.
+ * Elements holding text or only inline children stay on a single line, with whitespace
+ * collapsed, so no visible spacing is added or removed.
+ */
+function formatMarkup(el, depth = 0) {
+  const nodes = Array.from(el.childNodes);
+  const hasText = nodes.some((n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
+  const onlyInline = nodes.every((n) => n.nodeType !== Node.ELEMENT_NODE || inlineTags.has(n.tagName));
+
+  if (hasText || onlyInline) {
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      walker.currentNode.textContent = walker.currentNode.textContent.replace(/\s+/g, ' ');
+    }
+    const first = el.firstChild;
+    const last = el.lastChild;
+    if (first?.nodeType === Node.TEXT_NODE) first.textContent = first.textContent.trimStart();
+    if (last?.nodeType === Node.TEXT_NODE) last.textContent = last.textContent.trimEnd();
+    return;
+  }
+
+  nodes.filter((n) => n.nodeType !== Node.ELEMENT_NODE).forEach((n) => n.remove());
+  Array.from(el.children).forEach((child) => {
+    el.insertBefore(document.createTextNode(`\n${INDENT.repeat(depth + 1)}`), child);
+    formatMarkup(child, depth + 1);
+  });
+  el.appendChild(document.createTextNode(`\n${INDENT.repeat(depth)}`));
+}
+
 export default function CardListing(props) {
   const {
     cardType = 'standard',
@@ -122,6 +157,12 @@ export default function CardListing(props) {
   sampleCards.slice(0, total).forEach((card, i) => {
     list.appendChild(build(card, i));
   });
+
+  // Tidy stray spaces in class lists left by optional modifiers (e.g. "card card--news ")
+  list.querySelectorAll('[class]').forEach((el) => {
+    el.className = el.className.trim().replace(/\s+/g, ' ');
+  });
+  formatMarkup(list);
 
   return list;
 }

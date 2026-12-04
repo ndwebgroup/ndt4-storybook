@@ -33,12 +33,11 @@ export default function NewsCard(props) {
   container.className = `article snippet card-container`;
   container.setAttribute('typeof', 'NewsArticle');
 
-  let articleHTML = `\n  <div class="card card--news ${layout !== 'default' ? `card--${layout}` : ''}${modifier ? ` ${modifier}` : ''}">`;
+  let articleHTML = `\n    <div class="card card--news${layout !== 'default' ? ` card--${layout}` : ''}${modifier ? ` ${modifier}` : ''}">`;
 
   if (showImage) {
     articleHTML += `
-      ${imageUrl ? `<figure class="card-image entry-image"><img property="image" src="${imageUrl}" width="600" height="400" alt="" loading="lazy"></figure>` : '<figure class="card-image"><img src="/images/placeholder-campus-1-600x400.jpg" width="600" height="400" alt=""></figure>'}
-    `;
+      ${imageUrl ? `<figure class="card-image entry-image"><img property="image" src="${imageUrl}" width="600" height="400" alt="" loading="lazy"></figure>` : '<figure class="card-image"><img src="/images/placeholder-campus-1-600x400.jpg" width="600" height="400" alt=""></figure>'}`;
   }
 
   articleHTML += `
@@ -52,11 +51,20 @@ export default function NewsCard(props) {
           <div property="author" typeof="Person"><meta property="name" content="${author}"></div>
           <p class="meta-item publish-info"><time property="datePublished" datetime="${publishDateISO}">${publishDate}</time></p>
         </div>
-        ${excerpt ? `<div class="card-summary">${excerpt}</div>` : ''}
       </div>
     </div>
   `;
 
   container.innerHTML = articleHTML;
+  
+  if (excerpt) {
+    const cardExcerpt = document.createElement('p');
+    cardExcerpt.className = 'card-summary';
+    cardExcerpt.setAttribute('property', 'description');
+    cardExcerpt.innerHTML = excerpt;
+    const cardBody = container.querySelector('.card-body');
+    cardBody.appendChild(cardExcerpt);
+  }
+  
   return container;
 }

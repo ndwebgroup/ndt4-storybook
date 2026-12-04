@@ -1,3 +1,4 @@
+import formatSource from '../../../.storybook/formatSource.js';
 import SiteHeader from '../SiteHeader.js';
 import PageHeaderTiled from './PageHeaderTiled.js';
 import { defaultNavigationItems } from '../../components/NavigationPrimary.js';
@@ -27,20 +28,20 @@ export default {
         // This will be the code shown in the docs
         transform: (code) => {
           // Remove the wrapper div from the code view
-          return code.replace(/<div class="wrapper">(.*?)<\/div>/gs, '$1');
+          return formatSource(code.replace(/^\s*<section class="wrapper" id="wrapper"><header([\s\S]*)class="site-content">([\s\S]*)<\/main><\/section>\s*$/, '$2'));
         }
       }
     }
   },
   decorators: [
-    (Story) => {
-      // Add styles to document head
-      addHeaderStyles();
-      // This will only affect the preview
-      const result = Story();
-      return `<div class="wrapper" id="wrapper">${SiteHeader({ siteName:`Department of Example`, navHeaderLinks: defaultNavigationItems, showNavButton:false, markRight:false })}<main id="content" class="site-content">${result}</main></div>`;
-    }
-  ],
+      (Story) => {
+        // Add styles to document head
+        addHeaderStyles();
+        // This will only affect the preview
+        const result = Story();
+        return `<section class="wrapper" id="wrapper">${SiteHeader({ siteName:`Department of Example`, navHeaderLinks: defaultNavigationItems, showNavButton:false, markRight:false })}<main id="content" class="site-content">${result}</main></section>`;
+      }
+    ],
   argTypes: {
     pageTitle: {
       name: 'Page Title',

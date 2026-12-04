@@ -58,8 +58,8 @@ const exampleTerms = [
 ];
 
 const exampleDescriptions = [
-  'HyperText Markup Language is the standard markup language for documents designed to be displayed in a web browser.',
-  'Cascading Style Sheets is a style sheet language used for describing the presentation of a document written in HTML.',
+  'HyperText Markup Language is the standard markup language for documents displayed in a web browser.',
+  'Cascading Style Sheets is a style sheet language used to describe the presentation of HTML documents.',
   'A programming language that enables interactive web pages and is an essential part of web applications.',
   'The practice of making websites usable by people with all abilities and disabilities.'
 ];

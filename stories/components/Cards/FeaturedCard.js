@@ -28,10 +28,17 @@ export default function FeaturedCard(props) {
     <div class="card-body">
       ${label ? `<p class="card-label"><span>${label}</span></p>` : ''}
       <${headingTag} class="card-title">${link ? `<a class="card-link" href="${link}">${title}</a>` : `${title}`}</${headingTag}>
-      ${summary ? `<p class="card-summary">${summary}</p>` : ''}
     </div>
   </div>
 `;
+
+if (summary) {
+  const cardSummary = document.createElement('p');
+  const cardbody = container.querySelector('.card-body');
+  cardSummary.className = 'card-summary';
+  cardSummary.textContent = summary;
+  cardbody.appendChild(cardSummary);
+}
 
   return container;
 }

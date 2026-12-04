@@ -1,3 +1,4 @@
+import formatSource from '../../../.storybook/formatSource.js';
 import BannerDefault from './BannerStacked';
 
 // Add styles to document head
@@ -31,7 +32,7 @@ export default {
         // This will be the code shown in the docs
         transform: (code) => {
           // Remove the wrapper div from the code view
-          return code.replace(/<section class="wrapper"><div class="page-secondary full-width">(.*?)<\/div><\/section>/gs, '$1');
+          return formatSource(code.replace(/^\s*<div class="wrapper"><div class="page-secondary full-width">([\s\S]*)<\/div><\/div>\s*$/, '$1'));
         }
       }
     }

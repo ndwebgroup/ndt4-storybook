@@ -9,11 +9,11 @@ export default function Accordion(props) {
   container.className = 'accordion-list'
   const { variant = 'default', items  } = props;
 
-  const accordionClass = `accordion${variant == `default` ? `` : ` accordion--${variant}`}`;
+  const accordionClasses = `accordion${variant == `` ? '' : ` accordion--${variant}`}`;
 
   container.innerHTML = `
   ${items.map((item) => {
-    return `<details class="${accordionClass}">
+    return `<details class="${accordionClasses}">
     <summary>${item.summary}</summary>
     <p>${item.detail}</p>
   </details>`;

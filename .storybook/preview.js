@@ -2,6 +2,7 @@ import { themes } from 'storybook/theming';
 import { INITIAL_VIEWPORTS } from 'storybook/viewport';
 import '../css/global.css';
 import '../css/prototypes.css';
+import formatSource from './formatSource.js';
 
 const withSvgSprite = (Story) => {
   // Only inject the icon sprite if it hasn't been injected already
@@ -109,6 +110,9 @@ export default {
     docs: {
       codePanel: true,
       toc: false,
+      source: {
+        transform: formatSource,
+      },
     },
     options: {
       storySort: {
