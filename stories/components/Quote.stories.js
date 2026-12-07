@@ -6,7 +6,7 @@ export default {
   argTypes: {
     text: { name:'Quote Text',},
     cite: { name:'Cite Text',},
-    size: { name:'Quote Size', control: 'select', options: ['sm', 'md', 'lg'] },
+    size: { name:'Quote Size', control: 'select', options: ['sm', 'md', 'lg', 'xl', 'xxl'] },
   },
   parameters: {
     design: {
