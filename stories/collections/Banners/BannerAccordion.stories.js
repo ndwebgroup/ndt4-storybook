@@ -22,26 +22,20 @@ const addHeaderStyles = () => {
   }
 };
 
-// Add click event listener to details elements to toggle active class on corresponding aside
-const addAccordionEventListeners = () => {
-  const details = document.querySelectorAll('details');
-	const asides = document.querySelectorAll('.details-group--aside');
-  details.forEach((detail) => {
-    detail.addEventListener('click', () => {
-      let detailsIndex = Array.from(detail.parentNode.children).indexOf(detail);
-      asides.forEach((aside, index) => {
-        if (index === detailsIndex) {
-          aside.classList.add('active');
-        } else {
-          aside.classList.remove('active');
-        }
-      });
+// The banner is rendered as an HTML string, so the Accordion Group's own listeners
+// are lost. Delegate clicks to show the aside matching the clicked accordion.
+if (!window.__bannerAccordionListener) {
+  window.__bannerAccordionListener = true;
+  document.addEventListener('click', (event) => {
+    const detail = event.target.closest('.details-group details');
+    if (!detail) return;
+    const group = detail.closest('.details-group');
+    const detailsIndex = Array.from(detail.parentNode.children).indexOf(detail);
+    group.querySelectorAll('.details-group--aside').forEach((aside, index) => {
+      aside.hidden = index !== detailsIndex;
     });
   });
-};
-
-// Call the function to add event listeners
-addAccordionEventListeners();
+}
 
 export default {
   title: 'Collections/Banner/Banner (Accordion)',
@@ -99,7 +93,7 @@ export default {
       options: ['default', 'full-width'],
       description: 'The background width of the banner'
     },
-    accordions: { name: 'Accordions', control: 'object' },
+    accordions: { name: 'Accordions', description: 'Accordion Group items: summary, detail, optional linkText/linkUrl, and optional imageSrc/imageAlt (placeholders are used when omitted).', control: 'object' },
   },
   args: {
     // Default args for all stories
@@ -115,9 +109,9 @@ export default {
 };
 
 const exampleItems = [
-  { summary:'Summary One', detail:'Litora volutpat a ad fermentum scelerisque parturient egestas vestibulum a malesuada ut turpis vestibulum ullamcorper vehicula torquent viverra.' },
-  { summary:'Summary Two', detail:'Litora volutpat a ad fermentum scelerisque parturient egestas vestibulum a malesuada ut turpis vestibulum ullamcorper vehicula torquent viverra.' },
-  { summary:'Summary Three', detail:'Litora volutpat a ad fermentum scelerisque parturient egestas vestibulum a malesuada ut turpis vestibulum ullamcorper vehicula torquent viverra.' },
+  { summary:'Summary One', detail:'Litora volutpat a ad fermentum scelerisque parturient egestas vestibulum a malesuada ut turpis vestibulum ullamcorper vehicula torquent viverra.', linkText:'Call to action one', linkUrl:'#' },
+  { summary:'Summary Two', detail:'Risus parturient ullamcorper luctus tempor nisl lacus nec sociis cras a vestibulum cras parturient sociosqu augue senectus parturient laoreet euismod.', linkText:'Call to action two', linkUrl:'#' },
+  { summary:'Summary Three', detail:'Cursus egestas habitant vel parturient a facilisis nam nunc condimentum a vestibulum ultricies mus sociis a scelerisque vitae parturient.', linkText:'Call to action three', linkUrl:'#' },
 ];
 
 // Default
@@ -127,17 +121,6 @@ export const Default = (args) => {
 };
 Default.storyName = 'Default';
 Default.args = {
-  accordions: exampleItems,
-};
-
-// Wide Banner
-export const WideBanner = (args) => {
-  const mergedArgs = { ...args };
-  return BannerAccordion(mergedArgs);
-};
-WideBanner.storyName = 'Wide Banner';
-WideBanner.args = {
-  bannerWidth: 'xl',
   accordions: exampleItems,
 };
 

@@ -9,73 +9,44 @@
  * @param {string} props.summary - The summary of the banner
  * @param {string} props.backgroundColor - The background color of the banner
  * @param {('default'|'full-width')} [props.backgroundWidth='default'] - The background width of the banner
- * @returns {HTMLElement} - The banner element
+ * @param {Array<{summary: string, detail: string, linkText?: string, linkUrl?: string, imageSrc?: string, imageAlt?: string}>} props.accordions - Accordion Group items
+ * @returns {string} - The banner markup
  */
 
-import Accordion from '/stories/components/Accordion.js';
-
+import AccordionGroup from '../../components/AccordionGroup.js';
 import SectionTitle from '../../components/SectionTitle.js';
+
 export default function Banner(props) {
   const container = document.createElement('section');
   const { bannerWidth, headingTag, label, title, titleSize, summary, backgroundColor, backgroundWidth, accordions } = props;
 
   container.className = `section${ bannerWidth !== 'default' ? ` col--${bannerWidth}` : '' }${ backgroundColor !== 'none' ? ` bg--${backgroundColor}` : '' }${ backgroundWidth == 'full-width' ? ' bg--full-bleed' : '' }`;
 
-  // Create banner secondary content
   container.innerHTML = `
   <div class="section-intro text-center col--sm">
+    ${label ? '<p class="section-label"></p>' : ''}
     ${title ? `${SectionTitle({ title, size: titleSize, headingTag })}` : ''}
     ${summary ? `<p>${summary}</p>` : ''}
   </div>
-  <div class="details-group grid grid-ml-2">
-    <div class="order-ml-1 details-group--aside-list"></div>  
-  </div>
-`
-  // Get the banner body element
-  const bannerWrapper = container.querySelector('.details-group');
-  const bannerBody = container.querySelector('.section-intro');
-  const bannerImages = container.querySelector('.details-group--aside-list');
+`;
 
-  // Handle accordions
-  if (accordions && accordions.length > 0) {
-
-    const accordionElement = Accordion({
-      items: accordions.map(item => ({
-        summary: item.summary,
-        detail: item.detail
-      }))
-    });
-
-    if (typeof accordionElement === 'string') {
-      const temp = document.createElement('div');
-      temp.innerHTML = accordionElement;
-      Array.from(temp.childNodes).forEach(node => bannerWrapper.appendChild(node));
-    } else {
-      bannerWrapper.appendChild(accordionElement);
-    }
-  }
-
-  // Handle accordion images
-  if (accordions && accordions.length > 0) {
-    accordions.forEach((item, index) => {
-      const figure = document.createElement('figure');
-      figure.className = 'details-group--aside section-media';
-      const img = document.createElement('img');
-      img.src = `/images/placeholder-campus-${index + 1}-1600x900.jpg`;
-      img.alt = item.imageAlt || `Accordion Image ${index + 1}`;
-      img.width = 600;
-      img.height = 400;
-      figure.appendChild(img);
-      bannerImages.appendChild(figure);
-    });
-  }
-
-  // Handle label
   if (label) {
-    const labelElement = document.createElement('p');
-    labelElement.className = 'section-label';
-    labelElement.textContent = label;
-    bannerBody.prepend(labelElement);
+    container.querySelector('.section-label').textContent = label;
+  }
+
+  // Accordion headings sit one level below the banner title
+  const accordionHeadingTag = `h${Math.min(parseInt(headingTag?.slice(1) || '2', 10) + 1, 6)}`;
+
+  if (accordions && accordions.length > 0) {
+    container.appendChild(AccordionGroup({
+      name: 'banner-accordion',
+      headingTag: accordionHeadingTag,
+      items: accordions.map((item, index) => ({
+        ...item,
+        imageSrc: item.imageSrc || `/images/placeholder-campus-${(index % 4) + 1}-800x1400.jpg`,
+        imageAlt: item.imageAlt || `Placeholder campus image ${index + 1}`,
+      })),
+    }));
   }
 
   return container.outerHTML;

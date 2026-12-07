@@ -1,0 +1,75 @@
+import { Title, Description, Primary, Canvas, Meta, Controls, Source } from '@storybook/addon-docs/blocks';
+
+import * as AccordionGroupStories from './AccordionGroup.stories';
+
+<Meta of={AccordionGroupStories} />
+
+<Title />
+
+<Description />
+
+<Primary />
+
+<Controls />
+
+---
+
+## Accessibility
+
+- Match each `<summary>` heading to the surrounding page structure. If the group sits in a section with an `<h2>`, use `<h3>` for each panel title.
+- Images are decorative support for the accordion text, but still need meaningful `alt` text since they are visible on larger screens.
+- Keep the group short (three to five items) so the image swap stays easy to follow.
+
+---
+
+## Usage
+
+Use an Accordion Group to present a small set of related topics, each with a supporting image, such as services or program highlights.
+
+<ul className="list--todo">
+  <li>
+    ### Dos
+    <ul>
+      <li>Provide one image per accordion, in the same order as the accordions.</li>
+      <li>Give every `<details>` the same `name` so only one is open at a time.</li>
+      <li>Open one accordion by default and leave its matching image visible.</li>
+    </ul>
+  </li>
+  <li>
+    ### Don'ts
+    <ul>
+      <li>Don't put critical information only in the images; they are hidden on small screens.</li>
+    </ul>
+  </li>
+</ul>
+
+### CSS References
+| CSS Class                         | Description                                                                                   |
+|-----------------------------------|-----------------------------------------------------------------------------------------------|
+| `.details-group`                  | Wrapper for the group. Dims closed accordions and enables the image swap.                     |
+| `.details-group--aside-list`      | Container for the images.                                                                     |
+| `.details-group--aside`           | A single image. Images without the `hidden` attribute are shown.                              |
+| `.accordion-list`                 | Container for the accordions.                                                                 |
+
+### JavaScript
+The image swap requires the following script. It shows the image whose position matches the clicked accordion and hides the rest.
+
+<Source language="html" dark code={`<script>
+  (function(){
+    const detailsGroups = document.querySelectorAll('.details-group');
+    if (!detailsGroups.length) return;
+    detailsGroups.forEach((group) => {
+      const details = group.querySelectorAll('details');
+      const asides = group.querySelectorAll('.details-group--aside');
+      if (!details.length) return;
+      details.forEach((detail) => {
+        detail.addEventListener('click', () => {
+          let detailsIndex = Array.from(detail.parentNode.children).indexOf(detail);
+          asides.forEach((aside, index) => {
+            aside.hidden = index !== detailsIndex;
+          });
+        });
+      });
+    });
+  })();
+</script>`} />
