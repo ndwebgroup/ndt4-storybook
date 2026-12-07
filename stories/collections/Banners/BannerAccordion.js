@@ -13,7 +13,7 @@
  * @returns {string} - The banner markup
  */
 
-import AccordionGroup from '../../components/AccordionGroup.js';
+import AccordionGroup from '../AccordionGroup.js';
 import SectionTitle from '../../components/SectionTitle.js';
 
 export default function Banner(props) {

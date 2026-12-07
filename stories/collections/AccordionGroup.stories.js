@@ -1,7 +1,7 @@
 import AccordionGroup from './AccordionGroup';
 
 export default {
-  title: 'Components/Accordion Group',
+  title: 'Collections/Accordion Group',
   tags: ['stable'],
   parameters: {
     docs: {
