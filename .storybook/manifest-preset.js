@@ -24,7 +24,7 @@ function installDom() {
     const { Window } = await import('happy-dom');
     const win = new Window({ url: 'https://webtheme.nd.edu/' });
     const installed = [];
-    for (const key of ['window', 'document', 'HTMLElement', 'Element', 'Node', 'DocumentFragment', 'NodeList', 'HTMLTemplateElement']) {
+    for (const key of ['window', 'document', 'HTMLElement', 'Element', 'Node', 'DocumentFragment', 'NodeList', 'NodeFilter', 'HTMLTemplateElement']) {
       if (!(key in globalThis)) {
         globalThis[key] = win[key] ?? win;
         installed.push(key);
