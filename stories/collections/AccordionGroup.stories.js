@@ -2,7 +2,7 @@ import AccordionGroup from './AccordionGroup';
 
 export default {
   title: 'Collections/Accordion Group',
-  tags: ['stable'],
+  tags: ['modified'],
   parameters: {
     docs: {
       description: {
@@ -19,11 +19,18 @@ export default {
       description: 'Array of items. Each item has a summary, detail, optional linkText and linkUrl, imageSrc and imageAlt.',
       control: 'object'
     },
+    imageSize: {
+      name: 'Image Size',
+      description: 'Size of the images. "default" shows the images at their natural size, "stretch" stretches them to fill the available space.',
+      control: { type: 'select' },
+      options: ['default', 'stretch'],
+    }
   },
   args: {
     name: 'accordion-group',
     headingTag: 'h3',
     openIndex: 0,
+    imageSize: 'default',
   },
 };
 
@@ -33,7 +40,7 @@ const exampleItems = [
     detail: 'Litora volutpat a ad fermentum scelerisque parturient egestas vestibulum a malesuada ut turpis vestibulum ullamcorper vehicula torquent viverra.',
     linkText: 'Call to action one',
     linkUrl: '#',
-    imageSrc: '/images/placeholder-campus-1-800x1400.jpg',
+    imageSrc: '/images/placeholder-campus-1-1200x675.jpg',
     imageAlt: 'Placeholder campus image one',
   },
   {
@@ -41,7 +48,7 @@ const exampleItems = [
     detail: 'Risus parturient ullamcorper luctus tempor nisl lacus nec sociis cras a vestibulum cras parturient sociosqu augue senectus parturient laoreet euismod.',
     linkText: 'Call to action two',
     linkUrl: '#',
-    imageSrc: '/images/placeholder-campus-2-800x1400.jpg',
+    imageSrc: '/images/placeholder-campus-2-1200x675.jpg',
     imageAlt: 'Placeholder campus image two',
   },
   {
@@ -49,7 +56,7 @@ const exampleItems = [
     detail: 'Cursus egestas habitant vel parturient a facilisis nam nunc condimentum a vestibulum ultricies mus sociis a scelerisque vitae parturient.',
     linkText: 'Call to action three',
     linkUrl: '#',
-    imageSrc: '/images/placeholder-campus-3-800x1400.jpg',
+    imageSrc: '/images/placeholder-campus-3-1200x675.jpg',
     imageAlt: 'Placeholder campus image three',
   },
 ];
@@ -64,4 +71,11 @@ export const WithoutLinks = (args) => AccordionGroup({ ...args });
 WithoutLinks.storyName = 'Without Links';
 WithoutLinks.args = {
   items: exampleItems.map(({ linkText, linkUrl, ...item }) => item),
+};
+
+export const StretchImages = (args) => AccordionGroup({ ...args });
+StretchImages.storyName = 'Stretch Images';
+StretchImages.args = {
+  items: exampleItems,
+  imageSize: 'stretch',
 };

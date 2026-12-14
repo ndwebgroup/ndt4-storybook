@@ -18,7 +18,7 @@ import SectionTitle from '../../components/SectionTitle.js';
 
 export default function Banner(props) {
   const container = document.createElement('section');
-  const { bannerWidth, headingTag, label, title, titleSize, summary, backgroundColor, backgroundWidth, accordions } = props;
+  const { bannerWidth, headingTag, label, title, titleSize, summary, backgroundColor, backgroundWidth, accordions, imageSize } = props;
 
   container.className = `section${ bannerWidth !== 'default' ? ` col--${bannerWidth}` : '' }${ backgroundColor !== 'none' ? ` bg--${backgroundColor}` : '' }${ backgroundWidth == 'full-width' ? ' bg--full-bleed' : '' }`;
 
@@ -41,9 +41,10 @@ export default function Banner(props) {
     container.appendChild(AccordionGroup({
       name: 'banner-accordion',
       headingTag: accordionHeadingTag,
+      imageSize: imageSize,
       items: accordions.map((item, index) => ({
         ...item,
-        imageSrc: item.imageSrc || `/images/placeholder-campus-${(index % 4) + 1}-800x1400.jpg`,
+        imageSrc: item.imageSrc || `/images/placeholder-campus-${(index % 4) + 1}-1200x675.jpg`,
         imageAlt: item.imageAlt || `Placeholder campus image ${index + 1}`,
       })),
     }));

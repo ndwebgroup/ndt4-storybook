@@ -93,6 +93,12 @@ export default {
       options: ['default', 'full-width'],
       description: 'The background width of the banner'
     },
+    imageSize: {
+      name: 'Image Size',
+      description: 'Size of the images. "default" shows the images at their natural size, "stretch" stretches them to fill the available space.',
+      control: { type: 'select' },
+      options: ['default', 'stretch'],
+    },
     accordions: { name: 'Accordions', description: 'Accordion Group items: summary, detail, optional linkText/linkUrl, and optional imageSrc/imageAlt (placeholders are used when omitted).', control: 'object' },
   },
   args: {
@@ -101,6 +107,7 @@ export default {
     headingTag:'h2',
     title:'Banner Title',
     titleSize:'default',
+    imageSize:'default',
     summary:'Risus parturient ullamcorper luctus tempor nisl lacus nec sociis cras a vestibulum cras parturient sociosqu augue senectus parturient laoreet euismod.',
     bannerWidth:'default',
     backgroundColor:'none',
