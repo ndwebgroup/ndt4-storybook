@@ -1,0 +1,55 @@
+import { Title, Description, Primary, Canvas, Meta, Controls } from '@storybook/addon-docs/blocks';
+
+import * as NetworkNoticeStories from './NetworkNotice.stories';
+
+<Meta of={NetworkNoticeStories} />
+
+<Title />
+
+The Network Notice is a site-wide alert banner fixed to the bottom of the viewport. It communicates time-sensitive information (weather closures, emergency alerts, major service disruptions, or important university announcements) without disrupting page content.
+
+<Primary />
+
+<Controls />
+
+---
+
+## Usage
+
+<ul className="list--todo">
+  <li>
+    ### Dos
+    <ul>
+      <li>Keep the message to one or two sentences with a single link to full details.</li>
+      <li>Remove the notice promptly once it is no longer relevant.</li>
+    </ul>
+  </li>
+  <li>
+    ### Donts
+    <ul>
+      <li>Do not run more than one Network Notice at a time.</li>
+      <li>Do not use it for marketing, events, or recruitment messaging.</li>
+      <li>Avoid multiple links or long paragraphs.</li>
+    </ul>
+  </li>
+</ul>
+
+---
+
+## Accessibility
+
+- The notice uses `role="region"` with `aria-label="University notice"` so it is discoverable by assistive technology without interrupting the user.
+- The close button is a real `button` with `aria-label="Close notice"`, which gives it its accessible name.
+- The optional leading icon is decorative (`aria-hidden`), so the message must make sense without it.
+- The entrance animation is disabled for users with `prefers-reduced-motion`.
+
+---
+
+## CSS References
+
+| CSS Class                         | Description                                                                                   |
+|-----------------------------------|-----------------------------------------------------------------------------------------------|
+| `#network_notice`                 | Required id; fixed banner at the bottom of the viewport. Used by the CMS.                     |
+| `.notice-icon`                    | Optional leading icon.                                                                        |
+| `.notice-text`                    | Flexible message area; scrolls if the message is very tall.                                   |
+| `.notice-close`                   | Close button region.                                                                          |
