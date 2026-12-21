@@ -16,8 +16,8 @@ export default function NetworkNotice(props) {
 
   const container = document.createElement('div');
   container.id = 'network_notice';
-  container.setAttribute('role', 'region');
-  container.setAttribute('aria-label', 'University notice');
+  container.setAttribute('role', 'alert');
+  container.setAttribute('aria-label', 'Notice');
 
   container.innerHTML = `
     ${icon ? `<svg class="icon notice-icon" data-icon="${icon}" aria-hidden="true" focusable="false"><use href="#icon-${icon}"></use></svg>` : ''}

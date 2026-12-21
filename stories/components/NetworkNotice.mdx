@@ -38,7 +38,7 @@ The Network Notice is a site-wide alert banner fixed to the bottom of the viewpo
 
 ## Accessibility
 
-- The notice uses `role="region"` with `aria-label="University notice"` so it is discoverable by assistive technology without interrupting the user.
+- The notice uses `role="alert"` with `aria-label="Notice"` so it is discoverable by assistive technology without interrupting the user.
 - The close button is a real `button` with `aria-label="Close notice"`, which gives it its accessible name.
 - The optional leading icon is decorative (`aria-hidden`), so the message must make sense without it.
 - The entrance animation is disabled for users with `prefers-reduced-motion`.
