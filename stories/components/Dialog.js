@@ -17,10 +17,17 @@ export default function Dialog(args) {
     contentModifier = ''
   } = args;
 
-  return `<dialog class="dialog${dialogModifier ? ` ${dialogModifier}` : ''}">
+  // Image, video and person dialogs have no heading to take a name from
+  const label = title || {
+    'dialog--image': 'Image',
+    'dialog--video': 'Video',
+    'dialog--person': 'Profile'
+  }[dialogModifier];
+
+  return `<dialog class="dialog${dialogModifier ? ` ${dialogModifier}` : ''}"${label ? ` aria-label="${label}"` : ''}>
         <div class="dialog-header">
           <form method="dialog" class="dialog-close">
-            <button type="submit" title="${closeButtonText}">×</button>
+            <button type="submit" title="${closeButtonText}" aria-label="${closeButtonText}">×</button>
           </form>
           ${title ? `<p class="dialog-heading h4">${title}</p>` : ''}
         </div>
