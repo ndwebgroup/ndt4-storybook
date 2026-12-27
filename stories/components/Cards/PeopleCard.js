@@ -66,7 +66,7 @@ export default function PeopleCard(props) {
 
   // Create the dialog element if needed
   const dialogElement = useDialog
-    ? `<dialog class="dialog dialog--person" aria-label="${name}">
+    ? `<dialog class="dialog dialog--person" aria-label="${name.replace(/"/g, '&quot;')}">
         <div class="dialog-header">
           <p class="dialog-heading"></p>
           <form method="dialog" class="dialog-close">
