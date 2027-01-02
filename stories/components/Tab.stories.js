@@ -20,14 +20,30 @@ const tabsDecorator = (story) => {
       const tabs = wrapper.querySelectorAll('.tab');
       const panels = wrapper.parentElement.querySelectorAll('.tab-panel');
 
+      // Keep the look, the announced selection and the tab stop on the same tab
+      const select = (selected) => {
+        tabs.forEach((tab, i) => {
+          tab.classList.toggle('active', i === selected);
+          tab.setAttribute('aria-selected', i === selected);
+          tab.tabIndex = i === selected ? 0 : -1;
+          panels[i].hidden = i !== selected;
+        });
+      };
+
       tabs.forEach((tab, index) => {
         tab.addEventListener('click', (e) => {
           e.preventDefault();
-          tabs.forEach(t => t.classList.remove('active'));
-          panels.forEach(p => p.hidden = true);
+          select(index);
+        });
 
-          tab.classList.add('active');
-          panels[index].hidden = false;
+        // Only one tab is in the tab order, so arrow keys move between them
+        tab.addEventListener('keydown', (e) => {
+          const next = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: tabs.length - 1 }[e.key];
+          if (next === undefined || e.altKey || e.ctrlKey || e.metaKey) return;
+          e.preventDefault();
+          const selected = (next + tabs.length) % tabs.length;
+          select(selected);
+          tabs[selected].focus();
         });
       });
     });
